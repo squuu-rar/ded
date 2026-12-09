@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Почта Деда Мороза — Анимации и микровзаимодействия (v3)
+   Полная поддержка prefers-reduced-motion
+   ========================================================================== */
+
+@keyframes smokeRise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  25% { opacity: 0.55; }
+  75% { opacity: 0.32; }
+  100% { opacity: 0; transform: translate(22px, -64px) scale(1.7); }
+}
+
+@keyframes fireflyFloat {
+  0%, 100% { opacity: 0.25; transform: translate(0, 0) scale(0.85); }
+  45% { opacity: 0.95; transform: translate(14px, -18px) scale(1.2); }
+  75% { opacity: 0.55; transform: translate(-10px, -28px) scale(0.95); }
+}
+
+@keyframes windowWarmth {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes elfGentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes bulbTwinkleWarm {
+  0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.92); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
+}
+
+@keyframes bulbTwinkleFestive {
+  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.82); filter: brightness(0.9); }
+  45% { opacity: 1; transform: translate(-50%, -50%) scale(1.38); filter: brightness(1.45); }
+}
+
+@keyframes starHaloPulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.92) rotate(0deg); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.16) rotate(12deg); }
+}
+
+@keyframes globeBeaconPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.12); opacity: 0.95; }
+}
+
+@keyframes fireFlickerOverlay {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  35% { opacity: 1; transform: scale(1.12, 1.16); }
+  70% { opacity: 0.86; transform: scale(1.04, 1.07); }
+}
+
+@keyframes snowflakePulse {
+  0%, 100% {
+    opacity: 0.86;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(18deg);
+  }
+}
+
+@keyframes letterFadeReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Envelope Ceremony Animations */
+@keyframes paperFold {
+  0% { opacity: 1; transform: perspective(900px) rotateX(0deg) scale(1); }
+  55% { opacity: 0.95; transform: perspective(900px) rotateX(68deg) scale(0.84); }
+  100% { opacity: 0; transform: perspective(900px) rotateX(90deg) scale(0.65); }
+}
+
+@keyframes envelopeAppear {
+  0% { opacity: 0; transform: translateY(18px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sealPress {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(2.05) rotate(-18deg); }
+  65% { opacity: 1; transform: translate(-50%, -50%) scale(0.94) rotate(2deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+@keyframes postmarkStamp {
+  0% { opacity: 0; transform: scale(1.6) rotate(-18deg); }
+  70% { opacity: 0.96; transform: scale(0.96) rotate(-8deg); }
+  100% { opacity: 0.88; transform: scale(1) rotate(-10deg); }
+}
+
+@keyframes elfStampPop {
+  0% { opacity: 0; transform: translateX(30px) scale(0.85); }
+  30% { opacity: 1; transform: translateX(0) scale(1); }
+  70% { opacity: 1; transform: translateX(-6px) rotate(-4deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes envelopeLiftOff {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  45% { opacity: 1; transform: translate(55px, -68px) scale(0.85) rotate(-8deg); }
+  100% { opacity: 0; transform: translate(145px, -110px) scale(0.35) rotate(12deg); }
+}
+
+@keyframes badgeGlowIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Classes wired to animations */
+.smoke-puff { animation: smokeRise 5.6s ease-out infinite; }
+.smoke-puff--2 { animation-delay: 1.8s; }
+.smoke-puff--3 { animation-delay: 3.6s; }
+
+.firefly { animation: fireflyFloat 6.5s ease-in-out infinite; }
+.firefly--2 { animation-delay: 1.4s; animation-duration: 7.4s; }
+.firefly--3 { animation-delay: 2.9s; animation-duration: 5.8s; }
+.firefly--4 { animation-delay: 4.1s; animation-duration: 8.2s; }
+
+.elf-bob { animation: elfGentleBob 3.8s ease-in-out infinite; }
+.hidden-snowflake { animation: snowflakePulse 3.2s ease-in-out infinite; }
+.letter-reveal { animation: letterFadeReveal 0.55s ease-out both; }
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
