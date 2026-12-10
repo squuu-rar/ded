@@ -12,7 +12,7 @@ window.SANTA_POST_CONFIG = {
   // Например: formspreeFormId: "xpwzgkql"
   // Пока здесь пустая строка или значение-заглушка, сайт честно предупредит
   // о необходимости настройки и НЕ будет имитировать успешную отправку.
-  formspreeFormId: "",
+  formspreeFormId: "mwlbvwwg",
 
   // Официальный базовый URL Formspree для отправки форм
   formspreeEndpointBase: "https://formspree.io/f/",
